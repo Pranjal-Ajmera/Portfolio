@@ -6,7 +6,7 @@ const About = () => {
   useEffect(() => {
     const getMyprofile = async () => {
       const { data } = await axios.get(
-        "http://localhost:4000/api/v1/user/portfolio/me",
+        `${import.meta.env.VITE_API_URL}/api/v1/user/portfolio/me`,
         { withCredentials: true },
       );
       setUser(data.user);

@@ -16,7 +16,7 @@ const Contact = () => {
     setLoading(true);
     await axios
       .post(
-        "http://localhost:4000/api/v1/message/send",
+        `${import.meta.env.VITE_API_URL}/api/v1/message/send`,
         { senderName, subject, message },
         {
           withCredentials: true,
