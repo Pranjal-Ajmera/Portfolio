@@ -88,7 +88,7 @@ export const getAllProjects = () => async (dispatch) => {
   dispatch(projectSlice.actions.getAllProjectsRequest());
   try {
     const { data } = await axios.get(
-      "http://localhost:4000/api/v1/project/getall",
+      `${import.meta.env.VITE_API_URL}/api/v1/project/getall`,
       { withCredentials: true },
     );
 
@@ -105,7 +105,7 @@ export const addNewProject = (data) => async (dispatch) => {
   dispatch(projectSlice.actions.addNewProjectRequest());
   try {
     const response = await axios.post(
-      "http://localhost:4000/api/v1/project/add",
+      `${import.meta.env.VITE_API_URL}/api/v1/project/add`,
       data,
       {
         withCredentials: true,
@@ -126,7 +126,7 @@ export const addNewProject = (data) => async (dispatch) => {
 export const deleteProject = (id) =>async (dispatch)=>{
     dispatch(projectSlice.actions.deleteProjectRequest());
     try {
-        const {data} = await axios.delete(`http://localhost:4000/api/v1/project/delete/${id}`, {withCredentials:true})
+        const {data} = await axios.delete(`${import.meta.env.VITE_API_URL}/api/v1/project/delete/${id}`, {withCredentials:true})
         dispatch(projectSlice.actions.deleteProjectSuccess(data.message))
         dispatch(projectSlice.actions.clearAllErrors());
         
@@ -140,7 +140,7 @@ export const deleteProject = (id) =>async (dispatch)=>{
 export const updateProject = (id, newData) => async (dispatch)=>{
  dispatch(projectSlice.actions.updateProjectRequest());
     try {
-        const {data} = await axios.put(`http://localhost:4000/api/v1/project/update/${id}`, newData,  {withCredentials:true, headers: {
+        const {data} = await axios.put(`${import.meta.env.VITE_API_URL}/api/v1/project/update/${id}`, newData,  {withCredentials:true, headers: {
           "Content-Type" :"multipart/form-data"
         }})
         dispatch(projectSlice.actions.updateProjectSuccess(data.message))

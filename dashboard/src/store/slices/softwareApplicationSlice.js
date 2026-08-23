@@ -77,7 +77,7 @@ export const getAllSoftwareApplications = () => async (dispatch) => {
   dispatch(softwareApplicationSlice.actions.getAllSoftwareApplicationsRequest());
   try {
     const { data } = await axios.get(
-      "http://localhost:4000/api/v1/softwareapplication/getall",
+      `${import.meta.env.VITE_API_URL}/api/v1/softwareapplication/getall`,
       { withCredentials: true },
     );
     dispatch(softwareApplicationSlice.actions.getAllSoftwareApplicationsSuccess(data.softwareApplications));
@@ -93,7 +93,7 @@ export const addNewSoftwareApplication = (data) => async (dispatch) => {
   dispatch(softwareApplicationSlice.actions.addNewSoftwareRequest());
   try {
     const response = await axios.post(
-      "http://localhost:4000/api/v1/softwareapplication/add",
+      `${import.meta.env.VITE_API_URL}/api/v1/softwareapplication/add`,
       data,
       {
         withCredentials: true,
@@ -114,7 +114,7 @@ export const addNewSoftwareApplication = (data) => async (dispatch) => {
 export const deleteSoftwareApplication = (id) => async (dispatch)=>{
   dispatch(softwareApplicationSlice.actions.deleteApplicationRequest());
     try {
-        const {data} = await axios.delete(`http://localhost:4000/api/v1/softwareapplication/delete/${id}`,{withCredentials: true});
+        const {data} = await axios.delete(`${import.meta.env.VITE_API_URL}/api/v1/softwareapplication/delete/${id}`,{withCredentials: true});
 
         dispatch(softwareApplicationSlice.actions.deleteApplicationSuccess(data.message));
         dispatch(softwareApplicationSlice.actions.clearAllErrors());

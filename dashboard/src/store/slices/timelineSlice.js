@@ -71,7 +71,7 @@ const timelineSlice = createSlice({
 export const getAllTimeline = () =>async(dispatch) =>{
     dispatch(timelineSlice.actions.getAllTimelineRequest());
     try {
-        const {data} = await axios.get("http://localhost:4000/api/v1/timeline/getall",{withCredentials: true})
+        const {data} = await axios.get(`${import.meta.env.VITE_API_URL}/api/v1/timeline/getall`,{withCredentials: true})
         dispatch(timelineSlice.actions.getAllTimelineSuccess(data.timelines))
          dispatch(timelineSlice.actions.clearAllErrors())
     } catch (error) {
@@ -82,7 +82,7 @@ export const getAllTimeline = () =>async(dispatch) =>{
 export const deleteTimeline = (id) => async(dispatch)=>{
     dispatch(timelineSlice.actions.deleteTimelineRequest());
     try {
-        const {data} = await axios.delete(`http://localhost:4000/api/v1/timeline/delete/${id}`,{withCredentials: true});
+        const {data} = await axios.delete(`${import.meta.env.VITE_API_URL}/api/v1/timeline/delete/${id}`,{withCredentials: true});
 
         dispatch(timelineSlice.actions.deleteTimelineSuccess(data.message));
         dispatch(timelineSlice.actions.clearAllErrors());
@@ -94,7 +94,7 @@ export const deleteTimeline = (id) => async(dispatch)=>{
 export const addNewTimeline = (timelineData) => async(dispatch)=>{
     dispatch(timelineSlice.actions.addTimelineRequest());
     try {
-        const {data} = await axios.post("http://localhost:4000/api/v1/timeline/add",timelineData,{withCredentials: true, headers: {"Content-Type": "application/json"}});
+        const {data} = await axios.post(`${import.meta.env.VITE_API_URL}/api/v1/timeline/add`,timelineData,{withCredentials: true, headers: {"Content-Type": "application/json"}});
 
         dispatch(timelineSlice.actions.addTimelineSuccess(data.message));
         dispatch(timelineSlice.actions.clearAllErrors());
