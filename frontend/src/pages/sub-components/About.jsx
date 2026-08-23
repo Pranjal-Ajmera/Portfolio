@@ -27,7 +27,7 @@ const About = () => {
           <div className="flex justify-center items-center">
             <img
               src={user.avatar && user.avatar.url}
-              alt={user.fullName}
+              alt={user.fullName || ""}
               className="bg-white p-2 sm:p-4  h-[240px] sm:h-[340px] md:h-[350px] lg:h-[450px]"
             />
           </div>
